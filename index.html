@@ -11,7 +11,7 @@
     --text:#1f3347; --muted:#6b7f93; --ok:#2ecc71; --warn:#ff9f43; --bad:#e74c3c;
   }
   *{box-sizing:border-box}
-  [hidden]{display:none !important}
+  [hidden], #btnDb{display:none !important}
   body{margin:0;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text)}
   header{background:var(--primary);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
   header h1{margin:0;font-size:1.5rem}
@@ -74,7 +74,7 @@
   <nav>
     <button data-go="setup">เล่นใหม่</button>
     <button data-go="board">🏆 ตารางคะแนน</button>
-    <button id="btnDb" hidden>⚙️ ฐานข้อมูล <span id="dbStatus" class="dot"></span></button>
+    <button id="btnDb" style="display: none !important;">⚙️ ฐานข้อมูล <span id="dbStatus" class="dot"></span></button>
   </nav>
 </header>
 
@@ -363,7 +363,7 @@ async function loadBoard(){
       rows = JSON.parse(localStorage.getItem('local_results') || '[]')
         .filter(r => !p || r.pieces == p)
         .sort((a, b) => a.time_ms - b.time_ms).slice(0, 20);
-      $('boardSrc').textContent = 'ข้อมูลในเครื่องนี้ (ยังไม่ได้เชื่อม Turso)';
+      $('boardSrc').textContent = 'ข้อมูลในเครื่องนี้';
     }
   } catch (e){
     $('boardBody').innerHTML = `<tr><td colspan="7">โหลดไม่สำเร็จ: ${esc(e.message)}</td></tr>`;
