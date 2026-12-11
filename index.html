@@ -74,7 +74,7 @@
   <nav>
     <button data-go="setup">เล่นใหม่</button>
     <button data-go="board">🏆 ตารางคะแนน</button>
-    <button id="btnDb">⚙️ ฐานข้อมูล <span id="dbStatus" class="dot"></span></button>
+    <button id="btnDb" hidden>⚙️ ฐานข้อมูล <span id="dbStatus" class="dot"></span></button>
   </nav>
 </header>
 
@@ -731,7 +731,7 @@ function refreshSetupForm(){
   $('name2Box').hidden = state.mode !== 'turn';
   $('codeBox').hidden = !(online && role === 'guest');
   $('puzzleOpts').hidden = online && role === 'guest';
-  $('setupMsg').textContent = online && !DB.ready ? 'โหมดนี้ต้องเชื่อมต่อ Turso ก่อน (กดปุ่ม ⚙️ ฐานข้อมูล)' : '';
+  $('setupMsg').textContent = online && !DB.ready ? 'โหมดออนไลน์ยังไม่พร้อมใช้งานในขณะนี้' : '';
 }
 document.querySelectorAll('input[name=mode], input[name=role]').forEach(el => el.onchange = refreshSetupForm);
 
@@ -757,7 +757,7 @@ $('btnStart').onclick = async () => {
       if (!name2) { msg.textContent = 'กรุณากรอกชื่อผู้เล่นคนที่ 2'; return; }
       startTurn([name1, name2]);
     } else {
-      if (!DB.ready) { msg.textContent = 'โหมดนี้ต้องเชื่อมต่อ Turso ก่อน'; return; }
+      if (!DB.ready) { msg.textContent = 'โหมดออนไลน์ยังไม่พร้อมใช้งานในขณะนี้'; return; }
       const role = document.querySelector('input[name=role]:checked').value;
       $('btnStart').disabled = true;
       if (role === 'host') await hostRoom(name1);
